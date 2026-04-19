@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ughur Rafizade — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --accent: #4f8ef7;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --text: #e8e8f0;
+    --muted: #6b6b85;
+    --dim: #2a2a3a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+    gap: 4rem;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+    top: 50%; left: 30%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167,139,250,0.08) 0%, transparent 70%);
+    bottom: 10%; right: 5%;
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 .line2 { color: var(--accent); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #3a7de8; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79,142,247,0.3); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ── HERO RIGHT ── */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .stat-card:hover { border-color: rgba(79,142,247,0.3); transform: translateY(-3px); }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(79,142,247,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .tech-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .tech-bar-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--dim);
+    color: var(--muted);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  .pill.py { border-color: rgba(52,211,153,0.3); color: var(--accent3); }
+  .pill.ts { border-color: rgba(79,142,247,0.3); color: var(--accent); }
+  .pill.react { border-color: rgba(167,139,250,0.3); color: var(--accent2); }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 3rem; }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-tag::before { content: '//'; opacity: 0.5; }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 3.5rem;
+    max-width: 500px;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--surface); }
+
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding: 1.75rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .timeline-item:hover { border-color: rgba(79,142,247,0.3); transform: translateX(4px); }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem; top: 1.8rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--surface), 0 0 12px var(--accent);
+  }
+
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .exp-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; }
+  .exp-company { color: var(--accent); font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--dim);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .exp-bullets { margin-top: 1rem; padding-left: 1.25rem; }
+  .exp-bullets li { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.4rem; line-height: 1.6; }
+  .exp-bullets li::marker { color: var(--accent); }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .project-card:hover { border-color: rgba(79,142,247,0.35); transform: translateY(-5px); }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(79,142,247,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+    width: fit-content;
+  }
+
+  .badge-blockchain { background: rgba(167,139,250,0.12); color: var(--accent2); border: 1px solid rgba(167,139,250,0.2); }
+  .badge-ai { background: rgba(52,211,153,0.1); color: var(--accent3); border: 1px solid rgba(52,211,153,0.2); }
+  .badge-web3 { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: var(--dim);
+    color: var(--muted);
+  }
+
+  .award-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #fbbf24;
+    margin-right: 0.4rem;
+    box-shadow: 0 0 8px #fbbf24;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--surface); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: border-color 0.3s;
+  }
+  .skill-block:hover { border-color: rgba(79,142,247,0.3); }
+
+  .skill-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .skill-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    background: var(--dim);
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .skill-chip:hover { background: rgba(79,142,247,0.15); color: var(--accent); }
+
+  /* ── AWARDS ── */
+  .awards-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .award-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .award-card:hover { border-color: rgba(251,191,36,0.3); transform: translateY(-3px); }
+
+  .award-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #fbbf24, transparent);
+  }
+
+  .award-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .award-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem; }
+  .award-event { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── LANGUAGES ── */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .lang-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: border-color 0.3s;
+  }
+  .lang-card:hover { border-color: rgba(79,142,247,0.3); }
+
+  .lang-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .lang-bar {
+    height: 3px;
+    background: var(--dim);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 0.25rem;
+  }
+  .lang-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 1s ease;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .contact-card {
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(79,142,247,0.08), transparent 60%);
+    pointer-events: none;
+  }
+
+  .contact-card p { color: var(--muted); margin-bottom: 2rem; }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.8s both;
+  }
+  .hero-label { animation-delay: 0.1s; }
+  h1 { animation-delay: 0.2s; }
+  .hero-desc { animation-delay: 0.3s; }
+  .hero-actions { animation-delay: 0.4s; }
+  .hero-right { animation: fadeUp 0.8s 0.5s both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    footer { padding: 1.5rem; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">UR<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-left">
+    <p class="hero-label">Available for opportunities</p>
+    <h1>Ughur<br><span class="line2">Rafizade</span></h1>
+    <p class="hero-desc">
+      Computer Science graduate building reliable, well-designed applications. Full-stack developer with a passion for clean UI/UX and real-world problem solving.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:urafizade@gmail.com" class="btn btn-primary">Get in touch →</a>
+      <a href="https://www.linkedin.com/in/ughur-rafizade-255941349/" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Hackathon Awards</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Languages Spoken</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">BSc</div>
+        <div class="stat-label">Computer Science</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Full</div>
+        <div class="stat-label">Stack Developer</div>
+      </div>
+    </div>
+    <div class="tech-bar">
+      <div class="tech-bar-title">Core Stack</div>
+      <div class="tech-pills">
+        <span class="pill py">Python</span>
+        <span class="pill ts">TypeScript</span>
+        <span class="pill react">React</span>
+        <span class="pill">C/C++</span>
+        <span class="pill">Flask</span>
+        <span class="pill">AWS</span>
+        <span class="pill">MariaDB</span>
+        <span class="pill">Tailwind</span>
+        <span class="pill">Vite</span>
+        <span class="pill">Blockchain</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Career</div>
+  <h2>Experience</h2>
+  <p class="section-sub">Practical work across software engineering and research.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Software Engineer Intern</div>
+          <div class="exp-company">Nightingale Project — Mainz, Germany (remote)</div>
+        </div>
+        <span class="exp-date">Oct 2025 – Present</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Reimagined and developed an updated Pollution Map Demo using TypeScript, React, and Tailwind CSS.</li>
+        <li>Integrated multiple environmental and health-related APIs for real-time pollution insights and improved visualization.</li>
+        <li>Collaborated with the AWS infrastructure team to deploy and maintain the application in a scalable cloud environment.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Research Assistant / Thesis</div>
+          <div class="exp-company">Rasdaman MariaDB Integration — Constructor University Bremen</div>
+        </div>
+        <span class="exp-date">Apr 2025 – Jun 2025</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Explored and modified the internal architecture of MariaDB's MaxScale proxy to integrate Rasdaman array processing capabilities.</li>
+        <li>Implemented proof-of-concept query routing and translation in C++, enabling MaxScale to communicate with Rasdaman.</li>
+        <li>Collaborated with Rasdaman core developers (Peter Baumann, Dimitar Mishev) and MariaDB engineers (Markus Mäkelä).</li>
+        <li>Conducted performance and feasibility analysis across hybrid database environments.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Head of Web Development</div>
+          <div class="exp-company">Fashion Particle Startup CIP — Constructor University</div>
+        </div>
+        <span class="exp-date">Ongoing</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Led web development efforts for a student startup, managing both technical direction and team collaboration.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">Work</div>
+  <h2>Projects</h2>
+  <p class="section-sub">Hackathon builds and personal work showcasing full-stack & blockchain skills.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <span class="project-badge badge-blockchain">⛓ Blockchain</span>
+      <div class="project-title">TapToStream</div>
+      <p class="project-desc">
+        A blockchain-based streaming platform demo on Algorand featuring pay-per-minute content consumption through smart contract microtransactions. Includes AI-driven content personalization merged with decentralized payments.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">TypeScript</span>
+        <span class="stack-tag">React</span>
+        <span class="stack-tag">Vite</span>
+        <span class="stack-tag">Tailwind CSS</span>
+        <span class="stack-tag">Algorand</span>
+      </div>
+      <div style="margin-top:1rem;">
+        <span class="award-dot"></span>
+        <span style="font-size:0.78rem;color:#fbbf24;font-family:'DM Mono',monospace;">Web3 Award — Algorand Hackathon</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge badge-ai">✦ AI-Powered</span>
+      <div class="project-title">FocusNote</div>
+      <p class="project-desc">
+        An AI-powered web platform that analyzes PDF notes and automatically converts content into structured LaTeX summaries. Also generates mock exam questions in multiple formats — built for educational tech applications.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">TypeScript</span>
+        <span class="stack-tag">React</span>
+        <span class="stack-tag">Vite</span>
+        <span class="stack-tag">Tailwind CSS</span>
+        <span class="stack-tag">AI/ML</span>
+      </div>
+      <div style="margin-top:1rem;">
+        <span class="award-dot"></span>
+        <span style="font-size:0.78rem;color:#fbbf24;font-family:'DM Mono',monospace;">2nd Place Prisma — Buildathon Berlin</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge badge-web3">◎ Web3</span>
+      <div class="project-title">CertiChain</div>
+      <p class="project-desc">
+        A document verification system demo leveraging cryptographic hashing on the Solana blockchain. Detects and prevents file forgery, showcasing a secure and scalable approach to digital authentication.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">TypeScript</span>
+        <span class="stack-tag">React</span>
+        <span class="stack-tag">Vite</span>
+        <span class="stack-tag">Tailwind CSS</span>
+        <span class="stack-tag">Solana</span>
+      </div>
+      <div style="margin-top:1rem;">
+        <span class="award-dot"></span>
+        <span style="font-size:0.78rem;color:#fbbf24;font-family:'DM Mono',monospace;">2nd Place — Solana Ideathon</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge badge-ai">⚙ Research</span>
+      <div class="project-title">Rasdaman × MariaDB</div>
+      <p class="project-desc">
+        Thesis project integrating multidimensional array processing from the Rasdaman system into MariaDB via MaxScale Proxy middleware. Implemented query routing and translation mechanisms in C++ for hybrid database environments.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">C++</span>
+        <span class="stack-tag">MariaDB</span>
+        <span class="stack-tag">MaxScale</span>
+        <span class="stack-tag">Rasdaman</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Expertise</div>
+  <h2>Skills</h2>
+  <p class="section-sub">A cross-functional toolkit built through real projects.</p>
+
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-icon" style="background:rgba(79,142,247,0.1);">💻</div>
+      <h3>Languages</h3>
+      <div class="skill-list">
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">TypeScript</span>
+        <span class="skill-chip">C</span>
+        <span class="skill-chip">C++</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon" style="background:rgba(167,139,250,0.1);">⚛️</div>
+      <h3>Frameworks & Libraries</h3>
+      <div class="skill-list">
+        <span class="skill-chip">React</span>
+        <span class="skill-chip">Flask</span>
+        <span class="skill-chip">Vite</span>
+        <span class="skill-chip">Tailwind CSS</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon" style="background:rgba(52,211,153,0.1);">🗄️</div>
+      <h3>Databases & Cloud</h3>
+      <div class="skill-list">
+        <span class="skill-chip">MariaDB</span>
+        <span class="skill-chip">AWS</span>
+        <span class="skill-chip">Git</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon" style="background:rgba(251,191,36,0.1);">🎨</div>
+      <h3>Design & Product</h3>
+      <div class="skill-list">
+        <span class="skill-chip">UI/UX Design</span>
+        <span class="skill-chip">Cross-functional</span>
+        <span class="skill-chip">Public speaking</span>
+        <span class="skill-chip">Team Leadership</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-tag">Recognition</div>
+  <h2>Awards</h2>
+  <p class="section-sub">Competitive achievements from hackathons and ideathons.</p>
+
+  <div class="awards-row">
+    <div class="award-card">
+      <div class="award-icon">🏆</div>
+      <div class="award-title">Web3 Award</div>
+      <div class="award-event">AI Meets Blockchain Algorand Hackathon · Sep 2025</div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">🥈</div>
+      <div class="award-title">2nd Place — Prisma Award</div>
+      <div class="award-event">Buildathon Berlin Hackathon · Sep 2025</div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">🥈</div>
+      <div class="award-title">2nd Place</div>
+      <div class="award-event">Solana Ideathon · Oct 2025</div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">🎓</div>
+      <div class="award-title">Merit-Based Scholarship</div>
+      <div class="award-event">Constructor University Bremen · 2022–2025</div>
+    </div>
+  </div>
+
+  <!-- Languages -->
+  <div style="margin-top:4rem;">
+    <div class="section-tag">Languages</div>
+    <h2>Spoken Languages</h2>
+    <div class="lang-grid">
+      <div class="lang-card">
+        <span class="lang-name">Azerbaijani</span>
+        <span class="lang-level">Native</span>
+        <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-card">
+        <span class="lang-name">English</span>
+        <span class="lang-level">C2</span>
+        <div class="lang-bar"><div class="lang-fill" style="width:95%"></div></div>
+      </div>
+      <div class="lang-card">
+        <span class="lang-name">Turkish</span>
+        <span class="lang-level">C2</span>
+        <div class="lang-bar"><div class="lang-fill" style="width:95%"></div></div>
+      </div>
+      <div class="lang-card">
+        <span class="lang-name">Russian</span>
+        <span class="lang-level">C2</span>
+        <div class="lang-bar"><div class="lang-fill" style="width:95%"></div></div>
+      </div>
+      <div class="lang-card">
+        <span class="lang-name">German</span>
+        <span class="lang-level">B1</span>
+        <div class="lang-bar"><div class="lang-fill" style="width:55%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get in touch</div>
+  <h2>Let's work together</h2>
+  <p class="section-sub" style="margin: 0.5rem auto 2rem; text-align:center;">Open to new roles, collaborations, and interesting projects.</p>
+  <div class="contact-card">
+    <p>Based in Berlin, Germany. Feel free to reach out via email or connect on LinkedIn.</p>
+    <div class="contact-links">
+      <a href="mailto:urafizade@gmail.com" class="btn btn-primary">urafizade@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ughur-rafizade-255941349/" target="_blank" class="btn btn-outline">LinkedIn Profile</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Ughur Rafizade</span>
+  <span>Built with care · Berlin, Germany</span>
+</footer>
+
+</body>
+</html>
